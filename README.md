@@ -44,6 +44,14 @@ npm install
 
 А також створити **.env** файл з ключами до бази даних 
 
+```dotenv
+HOST=localhost
+USER=root
+PASSWORD=root
+DATABASE=myDatabase
+PORT=3306
+```
+
 #### client
 
 ```cmd
