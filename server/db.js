@@ -16,7 +16,9 @@ try {
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(255) NOT NULL,
     photo_url VARCHAR(255),
-    audio_url VARCHAR(255)
+    audio_url VARCHAR(255),
+    genre VARCHAR(255),
+    color VARCHAR(255)
 )`);
 } catch (error) {
     console.log(error.message);

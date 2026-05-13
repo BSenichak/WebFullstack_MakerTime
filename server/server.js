@@ -33,11 +33,13 @@ app.post(
     async (req, res) => {
         try {
             await db.query(
-                "INSERT INTO tracks(name, photo_url, audio_url) VALUES(?, ?, ?)",
+                "INSERT INTO tracks(name, photo_url, audio_url, genre, color) VALUES(?, ?, ?, ?, ?)",
                 [
                     req.body.name,
                     req.files.image[0].filename,
                     req.files.audio[0].filename,
+                    req.body.genre,
+                    req.body.color
                 ],
             );
             res.status(201).redirect("http://localhost:5173/");
@@ -50,6 +52,22 @@ app.post(
 app.get("/audios", async (req, res) => {
     try {
         let [results] = await db.query(`SELECT * FROM tracks`);
+        res.status(200).json(results);
+    } catch (error) {
+        console.log(error);
+        res.status(500).send(error.message);
+    }
+});
+
+app.post("/search", async (req, res) => {
+    try {
+        let data =  req.body.data
+        let search = `%${data}%`;
+
+        let [results] = await db.query(
+            `SELECT * FROM tracks WHERE name LIKE ? OR genre LIKE ?`,
+            [search, search]
+        );
         res.status(200).json(results);
     } catch (error) {
         console.log(error);
